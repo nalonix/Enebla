@@ -11,6 +11,7 @@ import '../../widgets/section_header.dart';
 import '../../widgets/stat_chip.dart';
 import '../../widgets/cook_avatar.dart';
 import '../../widgets/topic_card.dart';
+import '../../widgets/safe_asset_image.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -46,8 +47,15 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   CircleAvatar(
                     radius: 24,
-                    backgroundImage: AssetImage(mockCooks.first.avatarUrl),
                     backgroundColor: AppColors.surface,
+                    child: ClipOval(
+                      child: SafeAssetImage(
+                        assetPath: mockCooks.first.avatarUrl,
+                        width: 48,
+                        height: 48,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -79,8 +87,8 @@ class HomeScreen extends ConsumerWidget {
                         borderRadius: const BorderRadius.vertical(
                           top: Radius.circular(AppRadius.large),
                         ),
-                        child: Image.asset(
-                          allRecipes.first.imageUrls.first,
+                        child: SafeAssetImage(
+                          assetPath: allRecipes.first.imageUrls.first,
                           width: double.infinity,
                           height: 210,
                           fit: BoxFit.cover,
@@ -157,7 +165,8 @@ class HomeScreen extends ConsumerWidget {
                     final cook = mockCooks[index];
                     return CookAvatar(cook: cook, showDetails: true);
                   },
-                  separatorBuilder: (_, __) => const SizedBox(width: 18),
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(width: 18),
                   itemCount: mockCooks.length,
                 ),
               ),
